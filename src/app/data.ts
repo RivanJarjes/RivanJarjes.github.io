@@ -5,7 +5,7 @@ export const profile = {
     bio: [
         "I'm a Computer Science student at Toronto Metropolitan University who likes building backend systems, developer tooling, and products people actually use.",
         "Right now I'm a software developer intern at Geotab, working on infrastructure for AI coding agents, and a part-time research assistant at the University of Toronto, building a learning platform used by hundreds of students.",
-        "Next up, I'll be interning on server backend at A Thinking Ape in winter 2027, then at Google Cloud in summer 2027.",
+        "Next up, I'll be interning on server backend at A Thinking Ape in winter 2027, then on Google Kubernetes Engine at Google in summer 2027.",
     ],
     links: [
         { label: 'GitHub', href: 'https://github.com/rivanjarjes' },
@@ -29,11 +29,11 @@ export const experience: Experience[] = [
     {
         company: 'Google',
         href: 'https://cloud.google.com',
-        role: 'Incoming Software Engineer Intern, Google Cloud',
+        role: 'Incoming Software Engineer Intern, Google Kubernetes Engine',
         location: 'Kitchener, ON',
         start: 'May 2027',
         end: 'Aug 2027',
-        summary: 'Will be joining Google Cloud as a software engineering intern for summer 2027.',
+        summary: 'Will be working on Google Kubernetes Engine (GKE) as a software engineering intern on Google Cloud.',
     },
     {
         company: 'A Thinking Ape',
@@ -42,7 +42,7 @@ export const experience: Experience[] = [
         location: 'Remote',
         start: 'Jan 2027',
         end: 'Apr 2027',
-        summary: 'Will be working on the server backend team, building the backend systems behind their mobile games.',
+        summary: 'Will be working on server backend as a software engineering intern.',
     },
     {
         company: 'Geotab',

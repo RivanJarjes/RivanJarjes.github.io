@@ -5,6 +5,7 @@ export const profile = {
     bio: [
         "I'm a Computer Science student at Toronto Metropolitan University who likes building backend systems, developer tooling, and products people actually use.",
         "Right now I'm a software developer intern at Geotab, working on infrastructure for AI coding agents, and a part-time research assistant at the University of Toronto, building a learning platform used by hundreds of students.",
+        "Next up, I'll be interning on server backend at A Thinking Ape in winter 2027, then at Google Cloud in summer 2027.",
     ],
     links: [
         { label: 'GitHub', href: 'https://github.com/rivanjarjes' },
@@ -21,10 +22,28 @@ export interface Experience {
     location: string;
     start: string;
     end: string;
-    points: string[];
+    summary: string;
 }
 
 export const experience: Experience[] = [
+    {
+        company: 'Google',
+        href: 'https://cloud.google.com',
+        role: 'Incoming Software Engineer Intern, Google Cloud',
+        location: 'Kitchener, ON',
+        start: 'May 2027',
+        end: 'Aug 2027',
+        summary: 'Will be joining Google Cloud as a software engineering intern for summer 2027.',
+    },
+    {
+        company: 'A Thinking Ape',
+        href: 'https://www.athinkingape.com',
+        role: 'Incoming Software Engineer Intern, Server Backend',
+        location: 'Remote',
+        start: 'Jan 2027',
+        end: 'Apr 2027',
+        summary: 'Will be working on the server backend team, building the backend systems behind their mobile games.',
+    },
     {
         company: 'Geotab',
         href: 'https://www.geotab.com',
@@ -32,12 +51,8 @@ export const experience: Experience[] = [
         location: 'Oakville, ON',
         start: 'Sep 2025',
         end: 'Dec 2026',
-        points: [
-            'Built and deployed a Kubernetes-based Python backend for AI coding agents, letting 82 developers launch Jira-driven implementation, code-review, and testing workflows.',
-            'Cut CI build-stage runtime by 16.1% (3.2 min/run) across 4 .NET repositories by enabling NuGet package caching.',
-            'Resolved a 61-issue backlog of API encoding/decoding defects by centralizing request/response handling in Axios interceptors, backed by regression tests.',
-            'Expanded React production telemetry to capture 53 previously untracked errors in 2 months.',
-        ],
+        summary:
+            'Built a Kubernetes-based backend that lets developers run AI coding agents for implementation, code review, and testing, alongside improving CI build times, API reliability, and frontend error telemetry.',
     },
     {
         company: 'University of Toronto',
@@ -45,11 +60,8 @@ export const experience: Experience[] = [
         location: 'Toronto, ON',
         start: 'May 2025',
         end: 'Present',
-        points: [
-            'Lead full-stack development of a learning platform used by 400+ students across 5 courses, with REST and WebSocket APIs built on FastAPI, PostgreSQL, Next.js, and React.',
-            'Architected event-driven services on GCP Cloud Run, Pub/Sub, Redis, and PostgreSQL, processing 1,696 async jobs at 99.9% completion with peaks of 425 jobs/day.',
-            'Built a real-time classroom presentation system used in 89 live sessions, syncing 21 displays for up to 50 concurrent participants.',
-        ],
+        summary:
+            'Leading full-stack development of a learning platform used by 400+ students across 5 courses, built on event-driven GCP services, FastAPI, PostgreSQL, and Next.js.',
     },
     {
         company: 'Metropolitan Game Studios',
@@ -58,9 +70,7 @@ export const experience: Experience[] = [
         location: 'Toronto, ON',
         start: 'Apr 2025',
         end: 'Apr 2026',
-        points: [
-            "Led development of the TMU club's public website with Next.js, React, and Tailwind CSS, covering team profiles, events, and game showcases.",
-        ],
+        summary: "Led development of the TMU game dev club's public website with Next.js, React, and Tailwind CSS.",
     },
 ];
 
@@ -121,7 +131,7 @@ export const education = {
     school: 'Toronto Metropolitan University',
     degree: 'B.Sc. (Honours) Computer Science, Co-op',
     start: 'Sep 2024',
-    end: 'May 2028',
+    end: 'May 2029',
     details: [
         'NSERC Undergraduate Student Research Award (2025, 2026)',
         "Dean's List (2024–25, 2025–26)",

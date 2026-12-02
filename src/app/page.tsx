@@ -64,13 +64,7 @@ export default function Home() {
               <p className="text-sm text-[var(--secondary-text)]">
                 {job.role} · {job.location}
               </p>
-              <ul className="mt-3 space-y-1.5 text-sm leading-relaxed">
-                {job.points.map((point) => (
-                  <li key={point} className="relative pl-4 before:absolute before:left-0 before:text-[var(--secondary-text)] before:content-['–']">
-                    {point}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-2 text-sm leading-relaxed">{job.summary}</p>
             </li>
           ))}
         </ol>

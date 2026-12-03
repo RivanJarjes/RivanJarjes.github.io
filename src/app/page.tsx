@@ -14,6 +14,24 @@ function ExternalLink({ href, children, className = '' }: { href: string; childr
   );
 }
 
+const TMU_URL = 'https://www.torontomu.ca';
+
+function LinkTmu({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(Toronto Metropolitan University|TMU)/).map((part, i) =>
+        i % 2 === 1 ? (
+          <ExternalLink key={i} href={TMU_URL}>
+            {part}
+          </ExternalLink>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 function Section({ id, title, index, children }: { id: string; title: string; index: number; children: React.ReactNode }) {
   return (
     <section id={id} className="fade-in mt-14" style={{ animationDelay: `${index * 80}ms` }}>
@@ -36,10 +54,14 @@ export default function Home() {
     <main className="mx-auto max-w-2xl px-6 py-16 sm:py-24">
       <header className="fade-in">
         <h1 className="text-2xl font-semibold tracking-tight">{profile.name}</h1>
-        <p className="mt-1 text-[var(--secondary-text)]">{profile.role}</p>
+        <p className="mt-1 text-[var(--secondary-text)]">
+          <LinkTmu text={profile.role} />
+        </p>
         <div className="mt-6 space-y-4 leading-relaxed">
           {profile.bio.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph}>
+              <LinkTmu text={paragraph} />
+            </p>
           ))}
         </div>
         <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
@@ -87,7 +109,9 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-              <p className="mt-1.5 text-sm leading-relaxed">{project.description}</p>
+              <p className="mt-1.5 text-sm leading-relaxed">
+                <LinkTmu text={project.description} />
+              </p>
               <p className="mt-2 font-mono text-xs text-[var(--secondary-text)]">
                 {project.year} · {project.stack.join(' · ')}
               </p>
@@ -101,7 +125,9 @@ export default function Home() {
 
       <Section id="education" title="Education" index={3}>
         <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-          <h3 className="font-medium">{education.school}</h3>
+          <h3 className="font-medium">
+            <LinkTmu text={education.school} />
+          </h3>
           <Dates start={education.start} end={education.end} />
         </div>
         <p className="text-sm text-[var(--secondary-text)]">{education.degree}</p>

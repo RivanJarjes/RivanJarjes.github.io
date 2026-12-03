@@ -64,7 +64,10 @@ export default function Home() {
               <p className="text-sm text-[var(--secondary-text)]">
                 {job.role} · {job.location}
               </p>
-              <p className="mt-2 text-sm leading-relaxed">{job.summary}</p>
+              {job.summary && <p className="mt-2 text-sm leading-relaxed">{job.summary}</p>}
+              {job.tags && (
+                <p className="mt-2 font-mono text-xs leading-relaxed text-[var(--secondary-text)]">{job.tags.join(' · ')}</p>
+              )}
             </li>
           ))}
         </ol>

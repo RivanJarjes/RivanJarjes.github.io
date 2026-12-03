@@ -22,7 +22,8 @@ export interface Experience {
     location: string;
     start: string;
     end: string;
-    summary: string;
+    summary?: string;
+    tags?: string[];
 }
 
 export const experience: Experience[] = [
@@ -51,8 +52,7 @@ export const experience: Experience[] = [
         location: 'Oakville, ON',
         start: 'Sep 2025',
         end: 'Dec 2026',
-        summary:
-            'Built a Kubernetes-based backend that lets developers run AI coding agents for implementation, code review, and testing, alongside improving CI build times, API reliability, and frontend error telemetry.',
+        tags: ['AI Coding Agents', 'Developer Tooling', 'CI/CD', 'Observability', 'Python', 'Kubernetes', '.NET', 'React', 'TypeScript'],
     },
     {
         company: 'University of Toronto',
@@ -60,8 +60,18 @@ export const experience: Experience[] = [
         location: 'Toronto, ON',
         start: 'May 2025',
         end: 'Present',
-        summary:
-            'Leading full-stack development of a learning platform used by 400+ students across 5 courses, built on event-driven GCP services, FastAPI, PostgreSQL, and Next.js.',
+        tags: [
+            'Full-Stack',
+            'Distributed Systems',
+            'Event-Driven Architecture',
+            'Real-Time',
+            'FastAPI',
+            'Next.js',
+            'PostgreSQL',
+            'Redis',
+            'GCP Cloud Run',
+            'Pub/Sub',
+        ],
     },
     {
         company: 'Metropolitan Game Studios',
@@ -70,7 +80,7 @@ export const experience: Experience[] = [
         location: 'Toronto, ON',
         start: 'Apr 2025',
         end: 'Apr 2026',
-        summary: "Led development of the TMU game dev club's public website with Next.js, React, and Tailwind CSS.",
+        tags: ['Web Development', 'Next.js', 'React', 'Tailwind CSS'],
     },
 ];
 

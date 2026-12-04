@@ -96,6 +96,14 @@ export interface Project {
 
 export const projects: Project[] = [
     {
+        name: 'SCORE',
+        year: '2025–Present',
+        description:
+            'AI-powered collaborative learning platform developed at TMU and the University of Toronto, serving 400+ students and 6 instructors. Features agent-driven activity generation, visual activity authoring, real-time classroom synchronization, and asynchronous semantic analysis of student responses using embeddings, clustering, and LLMs.',
+        stack: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Google Cloud'],
+        links: [{ label: 'Live', href: 'https://scorelearning.org' }],
+    },
+    {
         name: 'image2taxonomy',
         year: '2025',
         description:

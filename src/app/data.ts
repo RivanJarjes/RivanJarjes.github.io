@@ -24,7 +24,7 @@ export interface Experience {
     end: string;
     summary?: string;
     tags?: string[];
-    project?: { name: string; href: string };
+    project?: string;
 }
 
 export const experience: Experience[] = [
@@ -61,7 +61,7 @@ export const experience: Experience[] = [
         location: 'Toronto, ON',
         start: 'May 2025',
         end: 'Present',
-        project: { name: 'SCORE', href: 'https://scorelearning.org' },
+        project: 'SCORE',
         tags: [
             'Full-Stack',
             'Distributed Systems',

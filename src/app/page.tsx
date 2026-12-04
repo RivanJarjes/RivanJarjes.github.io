@@ -1,4 +1,7 @@
 import { profile, experience, projects, education, skills } from './data';
+import { ProjectLink } from './ProjectLink';
+
+const projectId = (name: string) => `project-${name.toLowerCase()}`;
 
 function ExternalLink({ href, children, className = '' }: { href: string; children: React.ReactNode; className?: string }) {
   const external = href.startsWith('http') || href.endsWith('.pdf');
@@ -89,7 +92,7 @@ export default function Home() {
               {job.project && (
                 <p className="mt-2 text-sm">
                   <span className="text-[var(--secondary-text)]">Project: </span>
-                  <ExternalLink href={job.project.href}>{job.project.name}</ExternalLink>
+                  <ProjectLink targetId={projectId(job.project)}>{job.project}</ProjectLink>
                 </p>
               )}
               {job.summary && <p className="mt-2 text-sm leading-relaxed">{job.summary}</p>}
@@ -104,7 +107,7 @@ export default function Home() {
       <Section id="projects" title="Projects" index={2}>
         <ul className="space-y-7">
           {projects.map((project) => (
-            <li key={project.name}>
+            <li key={project.name} id={projectId(project.name)} className="project">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-medium">{project.name}</h3>
                 <div className="flex shrink-0 gap-3 text-sm">

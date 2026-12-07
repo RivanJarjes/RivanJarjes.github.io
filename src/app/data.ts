@@ -53,7 +53,19 @@ export const experience: Experience[] = [
         location: 'Oakville, ON',
         start: 'Sep 2025',
         end: 'Dec 2026',
-        tags: ['AI Coding Agents', 'Developer Tooling', 'CI/CD', 'Observability', 'Python', 'Kubernetes', '.NET', 'React', 'TypeScript'],
+        tags: [
+            'Autonomous AI Agents',
+            'Developer Tooling',
+            'Observability',
+            'CI/CD',
+            'Python',
+            'Kubernetes',
+            'Grafana',
+            'Prometheus',
+            '.NET',
+            'React',
+            'TypeScript',
+        ],
     },
     {
         company: 'University of Toronto',
@@ -151,16 +163,19 @@ export const education = {
     school: 'Toronto Metropolitan University',
     degree: 'B.Sc. (Honours) Computer Science, Co-op',
     start: 'Sep 2024',
-    end: 'May 2029',
+    end: 'Aug 2028',
     details: [
-        'NSERC Undergraduate Student Research Award (2025, 2026)',
-        "Dean's List (2024–25, 2025–26)",
+        '2× NSERC Undergraduate Student Research Award (2025–26)',
+        "Dean's List (2024–26)",
     ],
 };
 
 export const skills: { label: string; items: string[] }[] = [
-    { label: 'Languages', items: ['Python', 'Go', 'TypeScript', 'JavaScript', 'C#', 'SQL'] },
-    { label: 'Frameworks', items: ['React', 'Next.js', 'FastAPI', '.NET', 'Ruby on Rails'] },
-    { label: 'Infrastructure', items: ['GCP', 'AWS', 'Kubernetes', 'Docker', 'Cloud Run', 'Pub/Sub'] },
+    { label: 'Languages', items: ['Python', 'Go', 'TypeScript', 'JavaScript', 'C#', 'SQL', 'C/C++'] },
+    { label: 'Frameworks & APIs', items: ['React', 'Next.js', 'FastAPI', '.NET', 'Ruby on Rails', 'WebSockets', 'REST APIs'] },
+    {
+        label: 'Infrastructure',
+        items: ['GCP', 'AWS', 'Kubernetes', 'Docker', 'Cloud Run', 'Pub/Sub', 'Grafana', 'Prometheus'],
+    },
     { label: 'Tools', items: ['PostgreSQL', 'Redis', 'Git', 'CI/CD', 'Linux', 'pytest', 'xUnit'] },
 ];

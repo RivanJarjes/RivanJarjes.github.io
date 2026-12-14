@@ -59,7 +59,7 @@ function ExperienceItem({ job }: { job: Experience }) {
       )}
       {job.summary && <p className="mt-2 text-sm leading-relaxed">{job.summary}</p>}
       {job.tags && (
-        <p className="mt-2 font-mono text-xs leading-relaxed text-[var(--secondary-text)]">{job.tags.join(' · ')}</p>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--secondary-text)]">{job.tags.join(' · ')}</p>
       )}
     </li>
   );
@@ -68,7 +68,7 @@ function ExperienceItem({ job }: { job: Experience }) {
 function Section({ id, title, index, children }: { id: string; title: string; index: number; children: React.ReactNode }) {
   return (
     <section id={id} className="fade-in mt-14" style={{ animationDelay: `${index * 80}ms` }}>
-      <h2 className="mb-5 font-mono text-xs uppercase tracking-widest text-[var(--secondary-text)]">{title}</h2>
+      <h2 className="mb-5 text-xl font-semibold tracking-tight">{title}</h2>
       {children}
     </section>
   );
@@ -76,7 +76,7 @@ function Section({ id, title, index, children }: { id: string; title: string; in
 
 function Dates({ start, end }: { start: string; end: string }) {
   return (
-    <span className="shrink-0 font-mono text-xs tabular-nums text-[var(--secondary-text)]">
+    <span className="shrink-0 text-sm tabular-nums text-[var(--secondary-text)]">
       {start} – {end}
     </span>
   );
@@ -131,7 +131,7 @@ export default function Home() {
               <p className="mt-1.5 text-sm leading-relaxed">
                 <LinkSchools text={project.description} />
               </p>
-              <p className="mt-2 font-mono text-xs text-[var(--secondary-text)]">
+              <p className="mt-2 text-sm text-[var(--secondary-text)]">
                 {project.year} · {project.stack.join(' · ')}
               </p>
             </li>
@@ -178,7 +178,7 @@ export default function Home() {
         </dl>
       </Section>
 
-      <footer className="mt-20 border-t border-[var(--border-color)] pt-6 font-mono text-xs text-[var(--secondary-text)]">
+      <footer className="mt-20 border-t border-[var(--border-color)] pt-6 text-sm text-[var(--secondary-text)]">
         © {new Date().getFullYear()} {profile.name} · {profile.location}
       </footer>
     </main>

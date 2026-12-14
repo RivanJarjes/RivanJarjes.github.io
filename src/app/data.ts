@@ -69,6 +69,7 @@ export const experience: Experience[] = [
     },
     {
         company: 'University of Toronto',
+        href: 'https://www.utoronto.ca',
         role: 'Research Assistant, Software Engineering & Applied AI',
         location: 'Toronto, ON',
         start: 'May 2025',
@@ -87,6 +88,9 @@ export const experience: Experience[] = [
             'Pub/Sub',
         ],
     },
+];
+
+export const volunteering: Experience[] = [
     {
         company: 'Metropolitan Game Studios',
         href: 'https://metropolitangamestudios.ca',

@@ -1,4 +1,4 @@
-import { profile, experience, projects, education, skills } from './data';
+import { profile, experience, volunteering, projects, education, skills, type Experience } from './data';
 import { ProjectLink } from './ProjectLink';
 
 const projectId = (name: string) => `project-${name.toLowerCase()}`;
@@ -17,14 +17,18 @@ function ExternalLink({ href, children, className = '' }: { href: string; childr
   );
 }
 
-const TMU_URL = 'https://www.torontomu.ca';
+const SCHOOL_URLS: Record<string, string> = {
+  'Toronto Metropolitan University': 'https://www.torontomu.ca',
+  TMU: 'https://www.torontomu.ca',
+  'University of Toronto': 'https://www.utoronto.ca',
+};
 
-function LinkTmu({ text }: { text: string }) {
+function LinkSchools({ text }: { text: string }) {
   return (
     <>
-      {text.split(/(Toronto Metropolitan University|TMU)/).map((part, i) =>
+      {text.split(/(Toronto Metropolitan University|TMU|University of Toronto)/).map((part, i) =>
         i % 2 === 1 ? (
-          <ExternalLink key={i} href={TMU_URL}>
+          <ExternalLink key={i} href={SCHOOL_URLS[part]}>
             {part}
           </ExternalLink>
         ) : (
@@ -32,6 +36,32 @@ function LinkTmu({ text }: { text: string }) {
         ),
       )}
     </>
+  );
+}
+
+function ExperienceItem({ job }: { job: Experience }) {
+  return (
+    <li>
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+        <h3 className="font-medium">
+          {job.href ? <ExternalLink href={job.href}>{job.company}</ExternalLink> : job.company}
+        </h3>
+        <Dates start={job.start} end={job.end} />
+      </div>
+      <p className="text-sm text-[var(--secondary-text)]">
+        {job.role} · {job.location}
+      </p>
+      {job.project && (
+        <p className="mt-2 text-sm">
+          <span className="text-[var(--secondary-text)]">Project: </span>
+          <ProjectLink targetId={projectId(job.project)}>{job.project}</ProjectLink>
+        </p>
+      )}
+      {job.summary && <p className="mt-2 text-sm leading-relaxed">{job.summary}</p>}
+      {job.tags && (
+        <p className="mt-2 font-mono text-xs leading-relaxed text-[var(--secondary-text)]">{job.tags.join(' · ')}</p>
+      )}
+    </li>
   );
 }
 
@@ -58,12 +88,12 @@ export default function Home() {
       <header className="fade-in">
         <h1 className="text-2xl font-semibold tracking-tight">{profile.name}</h1>
         <p className="mt-1 text-[var(--secondary-text)]">
-          <LinkTmu text={profile.role} />
+          <LinkSchools text={profile.role} />
         </p>
         <div className="mt-6 space-y-4 leading-relaxed">
           {profile.bio.map((paragraph) => (
             <p key={paragraph}>
-              <LinkTmu text={paragraph} />
+              <LinkSchools text={paragraph} />
             </p>
           ))}
         </div>
@@ -79,27 +109,7 @@ export default function Home() {
       <Section id="experience" title="Experience" index={1}>
         <ol className="space-y-8">
           {experience.map((job) => (
-            <li key={`${job.company}-${job.role}`}>
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                <h3 className="font-medium">
-                  {job.href ? <ExternalLink href={job.href}>{job.company}</ExternalLink> : job.company}
-                </h3>
-                <Dates start={job.start} end={job.end} />
-              </div>
-              <p className="text-sm text-[var(--secondary-text)]">
-                {job.role} · {job.location}
-              </p>
-              {job.project && (
-                <p className="mt-2 text-sm">
-                  <span className="text-[var(--secondary-text)]">Project: </span>
-                  <ProjectLink targetId={projectId(job.project)}>{job.project}</ProjectLink>
-                </p>
-              )}
-              {job.summary && <p className="mt-2 text-sm leading-relaxed">{job.summary}</p>}
-              {job.tags && (
-                <p className="mt-2 font-mono text-xs leading-relaxed text-[var(--secondary-text)]">{job.tags.join(' · ')}</p>
-              )}
-            </li>
+            <ExperienceItem key={`${job.company}-${job.role}`} job={job} />
           ))}
         </ol>
       </Section>
@@ -119,7 +129,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="mt-1.5 text-sm leading-relaxed">
-                <LinkTmu text={project.description} />
+                <LinkSchools text={project.description} />
               </p>
               <p className="mt-2 font-mono text-xs text-[var(--secondary-text)]">
                 {project.year} · {project.stack.join(' · ')}
@@ -135,7 +145,7 @@ export default function Home() {
       <Section id="education" title="Education" index={3}>
         <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
           <h3 className="font-medium">
-            <LinkTmu text={education.school} />
+            <LinkSchools text={education.school} />
           </h3>
           <Dates start={education.start} end={education.end} />
         </div>
@@ -149,7 +159,15 @@ export default function Home() {
         </ul>
       </Section>
 
-      <Section id="skills" title="Skills" index={4}>
+      <Section id="volunteering" title="Volunteering" index={4}>
+        <ol className="space-y-8">
+          {volunteering.map((job) => (
+            <ExperienceItem key={`${job.company}-${job.role}`} job={job} />
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="skills" title="Skills" index={5}>
         <dl className="space-y-2 text-sm">
           {skills.map((group) => (
             <div key={group.label} className="grid grid-cols-1 gap-0.5 sm:grid-cols-[8.5rem_1fr] sm:gap-4">

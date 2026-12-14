@@ -48,9 +48,10 @@ function ExperienceItem({ job }: { job: Experience }) {
         </h3>
         <Dates start={job.start} end={job.end} />
       </div>
-      <p className="text-sm text-[var(--secondary-text)]">
-        {job.role} · {job.location}
-      </p>
+      <div className="flex flex-col text-sm text-[var(--secondary-text)] sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+        <p>{job.role}</p>
+        <p className="shrink-0">{job.location}</p>
+      </div>
       {job.project && (
         <p className="mt-2 text-sm">
           <span className="text-[var(--secondary-text)]">Project: </span>

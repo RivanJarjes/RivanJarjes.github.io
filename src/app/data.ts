@@ -3,7 +3,7 @@ export const profile = {
     role: 'Software Developer Intern @ Geotab · CS @ TMU',
     location: 'Toronto, ON',
     bio: [
-        "I'm a Computer Science student at Toronto Metropolitan University who likes building backend and distributed systems, cloud infrastructure, and developer tooling, and has worked on everything from autonomous AI agents to cloud-native services across industry and academic research.",
+        "I'm a Computer Science student at Toronto Metropolitan University who likes building backend and distributed systems, cloud infrastructure, and developer tooling, and has built autonomous AI agents and cloud-native services across industry and academic research.",
         "Right now I'm a software developer intern at [Geotab](https://www.geotab.com), working on infrastructure, and a part-time research assistant at the University of Toronto, building [SCORE](#project-score), a learning platform used by hundreds of students.",
         "Next up, I'll be interning on tools and infrastructure at [A Thinking Ape](https://www.athinkingape.com) in winter 2027, then on Google Kubernetes Engine at [Google](https://cloud.google.com) in summer 2027.",
     ],

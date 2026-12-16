@@ -253,7 +253,7 @@ export default function Home() {
       </Section>
 
       <footer className="mt-20 flex flex-col gap-3 border-t border-[var(--border-color)] pt-6 text-sm text-[var(--secondary-text)] sm:flex-row sm:items-baseline sm:justify-between">
-        <p>
+        <p className="font-mono">
           © {new Date().getFullYear()} {profile.name} · {profile.location}
         </p>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">

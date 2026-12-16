@@ -4,8 +4,8 @@ export const profile = {
     location: 'Toronto, ON',
     bio: [
         "I'm a Computer Science student at Toronto Metropolitan University who likes building backend systems, developer tooling, and products people actually use.",
-        "Right now I'm a software developer intern at Geotab, working on infrastructure for AI coding agents, and a part-time research assistant at the University of Toronto, building a learning platform used by hundreds of students.",
-        "Next up, I'll be interning on tools and infrastructure at A Thinking Ape in winter 2027, then on Google Kubernetes Engine at Google in summer 2027.",
+        "Right now I'm a software developer intern at [Geotab](https://www.geotab.com), working on infrastructure, and a part-time research assistant at the University of Toronto, building [SCORE](#project-score), a learning platform used by hundreds of students.",
+        "Next up, I'll be interning on tools and infrastructure at [A Thinking Ape](https://www.athinkingape.com) in winter 2027, then on Google Kubernetes Engine at [Google](https://cloud.google.com) in summer 2027.",
     ],
     links: [
         { label: 'GitHub', href: 'https://github.com/rivanjarjes' },
@@ -131,20 +131,12 @@ export const projects: Project[] = [
         name: 'arc-tools-web',
         year: '2025',
         description:
-            'Browser-based ARC assembly simulator used by TMU Computer Architecture students, with instruction execution, register/memory inspection, breakpoints, syntax validation, and step-through debugging.',
+            'Browser-based simulator for ARC, a subset of the SPARC assembly language, used by TMU Computer Architecture students, with instruction execution, register/memory inspection, breakpoints, syntax validation, and step-through debugging.',
         stack: ['TypeScript', 'Next.js', 'React'],
         links: [
             { label: 'GitHub', href: 'https://github.com/RivanJarjes/arc-tools-web' },
             { label: 'Live', href: '/arc-simulator' },
         ],
-    },
-    {
-        name: 'miniCrosswordGenerator',
-        year: '2025',
-        description:
-            'NYT Mini-style 5x5 crossword generator that uses LLMs to produce themed words and clues, with connectivity and quality validation.',
-        stack: ['Python', 'Spring Boot', 'Next.js', 'OpenAI API'],
-        links: [{ label: 'GitHub', href: 'https://github.com/RivanJarjes/miniCrosswordGenerator' }],
     },
     {
         name: 'textEditor',
@@ -153,13 +145,6 @@ export const projects: Project[] = [
             'Text editor written from scratch in C++ using a piece table buffer, with native macOS file dialogs and clipboard integration.',
         stack: ['C++', 'SFML', 'Cocoa'],
         links: [{ label: 'GitHub', href: 'https://github.com/RivanJarjes/textEditor' }],
-    },
-    {
-        name: 'monoChess',
-        year: '2023',
-        description: 'Chess game with local play and peer-to-peer online multiplayer over a custom networking protocol.',
-        stack: ['C#', 'MonoGame'],
-        links: [{ label: 'GitHub', href: 'https://github.com/RivanJarjes/monoChess' }],
     },
 ];
 

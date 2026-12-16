@@ -1,6 +1,16 @@
 'use client';
 
-export function ProjectLink({ targetId, children }: { targetId: string; children: React.ReactNode }) {
+import { LINK_STYLES, type LinkVariant } from './linkStyles';
+
+export function ProjectLink({
+  targetId,
+  children,
+  variant = 'accent',
+}: {
+  targetId: string;
+  children: React.ReactNode;
+  variant?: LinkVariant;
+}) {
   function handleClick(event: React.MouseEvent<HTMLAnchorElement>) {
     const target = document.getElementById(targetId);
     if (!target) return;
@@ -17,7 +27,7 @@ export function ProjectLink({ targetId, children }: { targetId: string; children
     <a
       href={`#${targetId}`}
       onClick={handleClick}
-      className="underline decoration-[var(--border-color)] underline-offset-4 transition-colors hover:text-[var(--accent-color)] hover:decoration-[var(--accent-color)]"
+      className={LINK_STYLES[variant]}
     >
       {children}
     </a>

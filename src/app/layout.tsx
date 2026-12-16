@@ -41,6 +41,14 @@ export default function RootLayout({
         className={`${inter.variable} ${jetbrainsMono.variable}`}
       >
         {children}
+        {/* Cloudflare Web Analytics */}
+        <script
+          type="module"
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "051f6442b3b444ad91dd00507b81be4a"}'
+        />
+        {/* End Cloudflare Web Analytics */}
       </body>
     </html>
   );

@@ -36,12 +36,18 @@ const SCHOOL_URLS: Record<string, string> = {
   'University of Toronto': 'https://www.utoronto.ca',
 };
 
-function LinkSchools({ text, variant }: { text: string; variant?: LinkVariant }) {
+function LinkSchools({ text, variant, includeCompanies = false }: { text: string; variant?: LinkVariant; includeCompanies?: boolean }) {
+  const urls: Record<string, string> = includeCompanies
+    ? { ...SCHOOL_URLS, Google: 'https://cloud.google.com', 'A Thinking Ape': 'https://www.athinkingape.com' }
+    : SCHOOL_URLS;
+  const pattern = includeCompanies
+    ? /(Toronto Metropolitan University|TMU|University of Toronto|A Thinking Ape|Google)/
+    : /(Toronto Metropolitan University|TMU|University of Toronto)/;
   return (
     <>
-      {text.split(/(Toronto Metropolitan University|TMU|University of Toronto)/).map((part, i) =>
+      {text.split(pattern).map((part, i) =>
         i % 2 === 1 ? (
-          <ExternalLink key={i} href={SCHOOL_URLS[part]} variant={variant}>
+          <ExternalLink key={i} href={urls[part]} variant={variant}>
             {part}
           </ExternalLink>
         ) : (
@@ -143,7 +149,7 @@ export default function Home() {
             <span key={part}>
               {i > 0 && <span className="hidden sm:inline"> · </span>}
               <span className="block sm:inline">
-                <LinkSchools text={part} variant="title" />
+                <LinkSchools text={part} variant="title" includeCompanies />
               </span>
             </span>
           ))}

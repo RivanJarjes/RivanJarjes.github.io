@@ -145,12 +145,9 @@ export default function Home() {
       <header className="fade-in">
         <h1 className="font-mono text-[28px] font-bold leading-8 tracking-[-0.5px] sm:text-[30px]">{profile.name}</h1>
         <p className="mt-2 font-mono text-sm text-[var(--secondary-text)]">
-          {profile.role.split(' · ').map((part, i) => (
-            <span key={part}>
-              {i > 0 && <span className="hidden sm:inline"> · </span>}
-              <span className="block sm:inline">
-                <LinkSchools text={part} variant="title" includeCompanies />
-              </span>
+          {profile.role.split(' · ').map((part) => (
+            <span key={part} className="block">
+              <LinkSchools text={part} variant="title" includeCompanies />
             </span>
           ))}
         </p>

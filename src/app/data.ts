@@ -3,9 +3,9 @@ export const profile = {
     role: 'Incoming Software Developer @ Google, A Thinking Ape · CS @ TMU',
     location: 'Toronto, ON',
     bio: [
-        "I'm a Computer Science student at Toronto Metropolitan University who likes building backend and distributed systems, cloud infrastructure, and developer tooling, and has built autonomous AI agents and cloud-native services across industry and academic research.",
-        "Next, I'm interning on tools and infrastructure at [A Thinking Ape](https://www.athinkingape.com) starting in January 2027, then joining Google Kubernetes Engine at [Google](https://cloud.google.com) in summer 2027.",
-        "Alongside that, I'm a part-time research assistant at the University of Toronto, building [SCORE](#project-score), a learning platform used by hundreds of students. Before this, I was a software developer intern at [Geotab](https://www.geotab.com), where I worked on infrastructure.",
+        "I'm a third-year Computer Science student at Toronto Metropolitan University with interests and experience in distributed systems, cloud infrastructure, developer tooling, and agentic AI.",
+        "I'm joining [A Thinking Ape](https://www.athinkingape.com)'s Tools & Infrastructure team in Winter 2027, followed by the Kubernetes Engine (GKE) team at [Google](https://cloud.google.com) in Summer 2027.",
+        "I also work as a research assistant at the University of Toronto, developing [SCORE](#project-score), an AI-powered collaborative learning platform serving 400+ students. Previously, I worked on autonomous coding agents and developer infrastructure at [Geotab](https://www.geotab.com).",
     ],
     links: [
         { label: 'GitHub', href: 'https://github.com/rivanjarjes' },

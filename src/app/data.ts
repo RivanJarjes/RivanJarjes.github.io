@@ -11,7 +11,8 @@ export const profile = {
         { label: 'GitHub', href: 'https://github.com/rivanjarjes' },
         { label: 'LinkedIn', href: 'https://linkedin.com/in/rivanjarjes' },
         { label: 'Email', href: 'mailto:rivanjarjes@gmail.com' },
-        { label: 'Resume', href: '/resume.pdf' },
+        // Temporarily hide the resume link; the PDF remains available at /resume.pdf.
+        // { label: 'Resume', href: '/resume.pdf' },
     ],
 };
 

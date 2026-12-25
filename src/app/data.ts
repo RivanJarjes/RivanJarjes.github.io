@@ -153,7 +153,7 @@ export const education = {
     school: 'Toronto Metropolitan University',
     degree: 'B.Sc. (Honours) Computer Science, Co-op',
     start: 'Sep 2024',
-    end: 'Aug 2028',
+    end: 'May 2028',
     details: [
         '2× NSERC Undergraduate Student Research Award (2025–26)',
         "Dean's List (2024–26)",

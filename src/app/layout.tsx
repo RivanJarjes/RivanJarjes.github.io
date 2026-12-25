@@ -17,11 +17,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Rivan Jarjes",
   description:
-    "Rivan Jarjes – Incoming Software Developer at Google and A Thinking Ape, and Computer Science student at Toronto Metropolitan University.",
+    "Rivan Jarjes – Incoming at Google and A Thinking Ape, and Computer Science student at Toronto Metropolitan University.",
   metadataBase: new URL("https://rivanjarjes.com"),
   openGraph: {
     title: "Rivan Jarjes",
-    description: "Incoming Software Developer @ Google, A Thinking Ape · CS @ TMU",
+    description: "Incoming @ Google, A Thinking Ape · CS @ TMU",
     url: "https://rivanjarjes.com",
     type: "website",
   },

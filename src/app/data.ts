@@ -1,6 +1,6 @@
 export const profile = {
     name: 'Rivan Jarjes',
-    role: 'Incoming Software Developer @ Google, A Thinking Ape · CS @ TMU',
+    role: 'Incoming @ Google, A Thinking Ape · CS @ TMU',
     location: 'Toronto, ON',
     bio: [
         "I'm a third-year Computer Science student at Toronto Metropolitan University with interests and experience in distributed systems, cloud infrastructure, developer tooling, and agentic AI.",
